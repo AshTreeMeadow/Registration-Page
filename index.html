@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Registration Page</title>
+
+</head>
+
+<body>
+
+    <form id="registrationForm">
+
+        <label for="firstName">First Name:</label>
+
+        <input type="text" id="firstName" name="firstName" required><br>
+
+ 
+
+        <label for="lastName">Last Name:</label>
+
+        <input type="text" id="lastName" name="lastName" required><br>
+
+ 
+
+        <label for="email">Email:</label>
+
+        <input type="email" id="email" name="email" required><br>
+
+ 
+
+        <label for="password">Password:</label>
+
+        <input type="password" id="password" name="password" required><br>
+
+ 
+
+        <label for="mobileNumber">Mobile Number:</label>
+
+        <input type="text" id="mobileNumber" name="mobileNumber" required><br>
+
+ 
+
+        <label for="address">Address:</label>
+
+        <textarea id="address" name="address" required></textarea><br>
+
+ 
+
+        <input type="submit" value="Register">
+
+    </form>
+
+ 
+
+    <script>
+
+        document.getElementById('registrationForm').addEventListener('submit', function (event) {
+
+            // Validation for First Name
+
+            var firstName = document.getElementById('firstName').value;
+
+            if (!/^[a-zA-Z]{6,}$/.test(firstName)) {
+
+                alert('First Name should contain alphabets only and be at least 6 characters long.');
+
+                event.preventDefault();
+
+                return false;
+
+            }
+
+ 
+
+            // Validation for Last Name
+
+            var lastName = document.getElementById('lastName').value;
+
+            if (lastName.trim() === "") {
+
+                alert('Last Name cannot be empty.');
+
+                event.preventDefault();
+
+                return false;
+
+            }
+
+ 
+
+            // Validation for Email
+
+            var email = document.getElementById('email').value;
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+                alert('Invalid Email address.');
+
+                event.preventDefault();
+
+                return false;
+
+            }
+
+ 
+
+            // Validation for Password
+
+            var password = document.getElementById('password').value;
+
+            if (password.length < 6) {
+
+                alert('Password should be at least 6 characters long.');
+
+                event.preventDefault();
+
+                return false;
+
+            }
+
+ 
+
+            // Validation for Mobile Number
+
+            var mobileNumber = document.getElementById('mobileNumber').value;
+
+            if (!/^\d{10}$/.test(mobileNumber)) {
+
+                alert('Mobile Number should contain 10 digits only.');
+
+                event.preventDefault();
+
+                return false;
+
+            }
+
+ 
+
+            // Validation for Address
+
+            var address = document.getElementById('address').value;
+
+            if (address.trim() === "") {
+
+                alert('Address cannot be empty.');
+
+                event.preventDefault();
+
+                return false;
+
+            }
+
+ 
+
+            return true; // Form will be submitted if all validations pass
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
